@@ -21,6 +21,12 @@ SENTENCE = (
 
 
 def main():
+    if not 1 <= len(SENTENCE) <= 240:
+        raise SystemExit(
+            "entry sentence must be 1 to 240 characters, got %d" % len(SENTENCE)
+        )
+    if SENTENCE.count("\n") or not SENTENCE.strip():
+        raise SystemExit("entry sentence must be one non-blank line")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
